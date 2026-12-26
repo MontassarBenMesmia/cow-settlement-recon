@@ -1,0 +1,9 @@
+name: settlement_recon
+version: "1.0"
+profile: settlement_recon
+model-paths: [models]
+test-paths: [singular]
+models:
+  settlement_recon:
+    +materialized: view
+    marts: { +materialized: table }

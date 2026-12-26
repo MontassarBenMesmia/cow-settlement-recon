@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    tables:
+      - name: solutions
+      - name: solution_orders
+      - name: chain_trades
+      - name: api_trades
+      - name: reverted
+      - name: orders

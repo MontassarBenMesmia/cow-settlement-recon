@@ -1,0 +1,268 @@
+{
+  "totals": {
+    "auctions_with_a_winner": 300,
+    "winning_solutions": 665,
+    "unsettled_solutions": 195,
+    "winning_orders": 735,
+    "settled": 528,
+    "settled_late": 0,
+    "reverted": 10,
+    "never_landed": 197,
+    "orders_hit": 159
+  },
+  "aftermath": [
+    {
+      "aftermath": "filled_later",
+      "wins": 98,
+      "orders": 70
+    },
+    {
+      "aftermath": "expired",
+      "wins": 88,
+      "orders": 72
+    },
+    {
+      "aftermath": "cancelled",
+      "wins": 19,
+      "orders": 15
+    },
+    {
+      "aftermath": "open",
+      "wins": 2,
+      "orders": 2
+    }
+  ],
+  "wait": {
+    "orders": 66,
+    "median_blocks": 1,
+    "max_blocks": 6,
+    "worse_price": 29,
+    "same_price": 13,
+    "better_price": 24,
+    "median_bps": 0.0,
+    "worst_bps": -219.98,
+    "best_bps": 25.46
+  },
+  "trades": {
+    "compared": 528,
+    "matched": 528
+  },
+  "solvers": [
+    {
+      "solver": "0x49406f6d3690957ad15461bcd9befa6ac9a91862",
+      "wins": 127,
+      "settled": 82,
+      "reverted": 0,
+      "not_settled": 45,
+      "unsettled_score_eth": 0.007734366
+    },
+    {
+      "solver": "0x1b2e668df159c7e06fec46bfc5949d0f7029ec04",
+      "wins": 121,
+      "settled": 102,
+      "reverted": 0,
+      "not_settled": 19,
+      "unsettled_score_eth": 0.124972355
+    },
+    {
+      "solver": "0x4c5213672f972ae8e3d39d7e3e83d47d39e2f739",
+      "wins": 92,
+      "settled": 72,
+      "reverted": 0,
+      "not_settled": 20,
+      "unsettled_score_eth": 0.011345501
+    },
+    {
+      "solver": "0x38e59dcce64ea3ddece4d98f77e70990fc8f430c",
+      "wins": 37,
+      "settled": 26,
+      "reverted": 0,
+      "not_settled": 11,
+      "unsettled_score_eth": 0.123226002
+    },
+    {
+      "solver": "0xf3a3ab25347de13b6955868a88c4b25da6007a1f",
+      "wins": 34,
+      "settled": 31,
+      "reverted": 0,
+      "not_settled": 3,
+      "unsettled_score_eth": 0.123748287
+    },
+    {
+      "solver": "0xa7842153fde380a864726d0e91f14f6ffab7d46c",
+      "wins": 33,
+      "settled": 20,
+      "reverted": 0,
+      "not_settled": 13,
+      "unsettled_score_eth": 0.347677636
+    },
+    {
+      "solver": "0xbee162fa5ae892be74f3f3e01c23da89adbccccc",
+      "wins": 32,
+      "settled": 14,
+      "reverted": 7,
+      "not_settled": 18,
+      "unsettled_score_eth": 0.441478401
+    },
+    {
+      "solver": "0x221f83dd87fded0a09508a756d32d2358a8d51d4",
+      "wins": 28,
+      "settled": 24,
+      "reverted": 0,
+      "not_settled": 4,
+      "unsettled_score_eth": 0.003106127
+    },
+    {
+      "solver": "0x2a246c8e4a76de5044e5bf59388340566c9e4bf5",
+      "wins": 23,
+      "settled": 11,
+      "reverted": 0,
+      "not_settled": 12,
+      "unsettled_score_eth": 0.496492399
+    },
+    {
+      "solver": "0x5c3593481cba011737e36ded62f1797c9f6afce1",
+      "wins": 22,
+      "settled": 7,
+      "reverted": 3,
+      "not_settled": 15,
+      "unsettled_score_eth": 1.552073895
+    },
+    {
+      "solver": "0x62cef54503869413073b1999d69fb44883e042d5",
+      "wins": 17,
+      "settled": 11,
+      "reverted": 0,
+      "not_settled": 6,
+      "unsettled_score_eth": 0.001802979
+    },
+    {
+      "solver": "0x8f5835e9d756c9bd934bce527157a4b0ef3c5cb7",
+      "wins": 14,
+      "settled": 13,
+      "reverted": 0,
+      "not_settled": 1,
+      "unsettled_score_eth": 0.0
+    },
+    {
+      "solver": "0x0dc6672a7edcc724310e5707c2094d70a6993eaf",
+      "wins": 12,
+      "settled": 7,
+      "reverted": 0,
+      "not_settled": 5,
+      "unsettled_score_eth": 0.000171693
+    },
+    {
+      "solver": "0x5ed864e8f37dcb4f79c5172a815d1b3a9147eaab",
+      "wins": 12,
+      "settled": 11,
+      "reverted": 0,
+      "not_settled": 1,
+      "unsettled_score_eth": 7.3393e-05
+    },
+    {
+      "solver": "0x95480d3f27658e73b2785d30beb0c847d78294c7",
+      "wins": 8,
+      "settled": 5,
+      "reverted": 0,
+      "not_settled": 3,
+      "unsettled_score_eth": 0.000236981
+    },
+    {
+      "solver": "0xb1ca4a18aff443656f407fa8be3533ff27dde911",
+      "wins": 8,
+      "settled": 5,
+      "reverted": 0,
+      "not_settled": 3,
+      "unsettled_score_eth": 0.013737262
+    },
+    {
+      "solver": "0xe41698520e4817b55c1841859a36847d50f0c82f",
+      "wins": 8,
+      "settled": 6,
+      "reverted": 0,
+      "not_settled": 2,
+      "unsettled_score_eth": 0.172219669
+    },
+    {
+      "solver": "0x7660d5a9cdbf8beea348e900960bc806207274ed",
+      "wins": 7,
+      "settled": 4,
+      "reverted": 0,
+      "not_settled": 3,
+      "unsettled_score_eth": 0.04408548
+    },
+    {
+      "solver": "0xa60ded4c899e7560dc4ca56b57fbab25c90addeb",
+      "wins": 7,
+      "settled": 5,
+      "reverted": 0,
+      "not_settled": 2,
+      "unsettled_score_eth": 0.021139748
+    },
+    {
+      "solver": "0x31954d31f7f51d4e4c87f3ed6a2a13c1ce85e46f",
+      "wins": 5,
+      "settled": 3,
+      "reverted": 0,
+      "not_settled": 2,
+      "unsettled_score_eth": 0.000571997
+    },
+    {
+      "solver": "0xb222da0f9c22ad2addcb0b0d6b150f398e44157a",
+      "wins": 5,
+      "settled": 5,
+      "reverted": 0,
+      "not_settled": 0,
+      "unsettled_score_eth": 0.0
+    },
+    {
+      "solver": "0xa9d635ef85bc37eb9ff9d6165481ea230ed32392",
+      "wins": 4,
+      "settled": 2,
+      "reverted": 0,
+      "not_settled": 2,
+      "unsettled_score_eth": 0.000745343
+    },
+    {
+      "solver": "0x3980daa7eaad0b7e0c53cfc5c2760037270da54d",
+      "wins": 3,
+      "settled": 1,
+      "reverted": 0,
+      "not_settled": 2,
+      "unsettled_score_eth": 0.012642492
+    },
+    {
+      "solver": "0xb9332b6301e5983272c30dd5b48a4e3b1664511b",
+      "wins": 3,
+      "settled": 2,
+      "reverted": 0,
+      "not_settled": 1,
+      "unsettled_score_eth": 9.709e-06
+    },
+    {
+      "solver": "0xd90acddac86eeeaba70f35a218929c795621607e",
+      "wins": 2,
+      "settled": 1,
+      "reverted": 0,
+      "not_settled": 1,
+      "unsettled_score_eth": 0.0
+    },
+    {
+      "solver": "0x22125554cd80d7e22625f71196ca90cbceb9957e",
+      "wins": 1,
+      "settled": 0,
+      "reverted": 0,
+      "not_settled": 1,
+      "unsettled_score_eth": 0.000926515
+    }
+  ],
+  "snapshot": {
+    "collected_at": "2026-12-26T00:56:27Z",
+    "first_auction": 14542770,
+    "last_auction": 14543109,
+    "auctions": 300,
+    "first": 26710265,
+    "last": 26710604
+  }
+}

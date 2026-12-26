@@ -1,0 +1,92 @@
+version: 2
+models:
+  - name: winning_orders
+    columns:
+      - name: outcome
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: { values: [settled, settled_late, reverted, never_landed] }
+      - name: aftermath
+        data_tests:
+          - accepted_values:
+              arguments: { values: [filled_later, cancelled, expired, open, fulfilled, unknown] }
+  - name: trade_check
+    columns:
+      - name: result
+        data_tests:
+          - accepted_values:
+              arguments: { values: [match] }
+  - name: solver_summary
+    columns:
+      - name: solver
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: every_failure_is_explained
+    model: winning_orders
+    given:
+      - input: source('raw', 'solutions')
+        rows:
+          - { auction_id: 1, ranking: 1, solver: a, score: 5, deadline_block: 100, tx_hash: t1 }
+          - { auction_id: 2, ranking: 1, solver: a, score: 5, deadline_block: 100, tx_hash: t2 }
+          - { auction_id: 3, ranking: 1, solver: a, score: 5, deadline_block: 100, tx_hash: null }
+          - { auction_id: 3, ranking: 2, solver: b, score: 5, deadline_block: 100, tx_hash: null }
+          - { auction_id: 4, ranking: 1, solver: c, score: 5, deadline_block: 100, tx_hash: t4 }
+      - input: source('raw', 'solution_orders')
+        rows:
+          - { auction_id: 1, ranking: 1, order_uid: o1, promised_sell: 10, promised_buy: 20 }
+          - { auction_id: 2, ranking: 1, order_uid: o2, promised_sell: 10, promised_buy: 20 }
+          - { auction_id: 3, ranking: 1, order_uid: o3, promised_sell: 10, promised_buy: 20 }
+          - { auction_id: 3, ranking: 2, order_uid: o4, promised_sell: 10, promised_buy: 20 }
+          - { auction_id: 4, ranking: 1, order_uid: o5, promised_sell: 10, promised_buy: 20 }
+      - input: source('raw', 'chain_trades')
+        rows:
+          - { order_uid: o1, tx_hash: t1, block_number: 100, log_index: 1, sell_amount: 10, buy_amount: 20 }
+          - { order_uid: o2, tx_hash: t2, block_number: 101, log_index: 1, sell_amount: 10, buy_amount: 20 }
+      - input: source('raw', 'api_trades')
+        rows:
+          - { order_uid: o3, tx_hash: t9, block_number: 99, log_index: 1, sell_amount: 10, buy_amount: 1 }
+          - { order_uid: o3, tx_hash: t8, block_number: 103, log_index: 1, sell_amount: 10, buy_amount: 19 }
+      - input: source('raw', 'reverted')
+        rows:
+          - { tx_hash: r1, block_number: 100, auction_id: 3, from_address: x, to_address: a, order_uid: o3 }
+          - { tx_hash: r1, block_number: 100, auction_id: 3, from_address: x, to_address: a, order_uid: o4 }
+      - input: source('raw', 'orders')
+        rows:
+          - { order_uid: o3, status: fulfilled, kind: sell, partially_fillable: false }
+          - { order_uid: o4, status: cancelled, kind: sell, partially_fillable: false }
+    expect:
+      rows:
+        - { order_uid: o1, outcome: settled, aftermath: null, blocks_waited: null, price_change_bps: null }
+        - { order_uid: o2, outcome: settled_late, aftermath: null, blocks_waited: null, price_change_bps: null }
+        - { order_uid: o3, outcome: reverted, aftermath: filled_later, blocks_waited: 3, price_change_bps: "-500.0000" }
+        - { order_uid: o4, outcome: never_landed, aftermath: cancelled, blocks_waited: null, price_change_bps: null }
+        - { order_uid: o5, outcome: missing_from_tx, aftermath: null, blocks_waited: null, price_change_bps: null }
+
+  - name: disagreements_are_named
+    model: trade_check
+    given:
+      - input: ref('winning_orders')
+        rows:
+          - { order_uid: o1, tx_hash: t1, promised_sell: 10, promised_buy: 20 }
+          - { order_uid: o2, tx_hash: t1, promised_sell: 10, promised_buy: 20 }
+          - { order_uid: o3, tx_hash: t1, promised_sell: 10, promised_buy: 21 }
+          - { order_uid: o4, tx_hash: t1, promised_sell: 10, promised_buy: 20 }
+      - input: source('raw', 'chain_trades')
+        rows:
+          - { order_uid: o1, tx_hash: t1, block_number: 1, log_index: 1, sell_amount: 10, buy_amount: 20 }
+          - { order_uid: o2, tx_hash: t1, block_number: 1, log_index: 2, sell_amount: 10, buy_amount: 20 }
+          - { order_uid: o3, tx_hash: t1, block_number: 1, log_index: 3, sell_amount: 10, buy_amount: 20 }
+          - { order_uid: o4, tx_hash: t1, block_number: 1, log_index: 4, sell_amount: 10, buy_amount: 20 }
+      - input: source('raw', 'api_trades')
+        rows:
+          - { order_uid: o1, tx_hash: t1, block_number: 1, log_index: 1, sell_amount: 10, buy_amount: 20 }
+          - { order_uid: o2, tx_hash: t1, block_number: 1, log_index: 2, sell_amount: 10, buy_amount: 19 }
+          - { order_uid: o3, tx_hash: t1, block_number: 1, log_index: 3, sell_amount: 10, buy_amount: 20 }
+    expect:
+      rows:
+        - { order_uid: o1, result: match }
+        - { order_uid: o2, result: api_differs }
+        - { order_uid: o3, result: promise_differs }
+        - { order_uid: o4, result: missing_from_api }
